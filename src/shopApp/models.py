@@ -1,9 +1,13 @@
 from django.db import models
-
+from django.urls import reverse
 class Category(models.Model):
     name = models.CharField(max_length= 200)
     slug = models.SlugField(max_length=200, unique=True)
-
+    def get_absolute_url(self):
+        return reverse(
+            "shop:product_list_by_category",
+            args=[self.slug]
+        )
 class Meta:
     ordering = ["name"]
     indexes = [
@@ -34,7 +38,7 @@ class Product(models.Model):
     updated = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = [""]
+        ordering = ['name']
         indexes = [
             models.Index(fields=["id", "slug"]),
             models.Index(fields=["name"]),
